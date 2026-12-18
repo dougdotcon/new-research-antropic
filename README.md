@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-49_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.12-3557bc?style=flat-square)](REPLICATION.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-53_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.13-3557bc?style=flat-square)](CRITIQUE.md)
 
-[Findings](#what-the-data-show) · [Independent review](REPLICATION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,12 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.13
+
+**We invite independent statistical review.** The literature provides related observations in other systems. We found no direct independent confirmation of CC29. In a separate calibration exercise, we enumerated all 800 count tables for the published group sizes. The largest conditional family rejection rate under the global null was 6.34% without adjustment and 1.91% with our closed procedure. The maxima occur at different totals.
+
+[Evidence review and questions](CRITIQUE.md) · [Calibration results](calibration.csv) · [Review the code](calibration.py)
 
 ### What changed in v0.12
 
