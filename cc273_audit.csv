@@ -1,0 +1,8 @@
+measure,exact,decimal
+outside_fraction,7/39,0.1794871794871795
+outside_shortfall,11/156,0.07051282051282051
+reclassifications,6,6.0
+additional_positive_losses,8,8.0
+external_lineage_fraction,4/13,0.3076923076923077
+markov_upper,7/40,0.175
+markov_lower,0,0.0

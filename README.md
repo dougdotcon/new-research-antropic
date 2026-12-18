@@ -7,14 +7,20 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-97_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.21-3557bc?style=flat-square)](EVIDENCE_LIMITS.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-103_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.22-3557bc?style=flat-square)](PRIORITIES.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research priorities · v0.22
+
+Three model reviews informed a weighted ranking of four literature audits. **CC273 ranks first at 78.75%**. CC22 and CC1 can exchange places when weights change. Scores express research priority, without estimating the probability of a discovery.
+
+[Decision and model reviews](PRIORITIES.md) · [Scores](route_scores.csv) · [CC273 calculations](cc273_audit.csv) · [Code](route_priority.py)
 
 ## How far do the published measurements extend? · v0.21
 
