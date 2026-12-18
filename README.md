@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-36_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.9-3557bc?style=flat-square)](INFORMATION.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-40_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.10-3557bc?style=flat-square)](COMPRESSION.md)
 
-[Findings](#what-the-data-show) · [New analysis](INFORMATION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [New analysis](COMPRESSION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,12 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.10
+
+**Two groups suffice for the observed counts. Three groups are more robust to a single label change.** Keeping 15 nt separate while merging 8 and 9 nt reduces the worst information loss from 0.189 to 0.046 bits per observation. The best grouping changes if we allow three reversals. These are sensitivity scenarios, not additional observations.
+
+[Read the trade-off](COMPRESSION.md) · [Compare the 15 summaries](worst_case.csv) · [Inspect the stress tests](stress.csv)
 
 ### What changed in v0.9
 
@@ -127,6 +133,7 @@ The table command prints a Markdown report with exact tests, a Bonferroni adjust
 | Does the sampling model change the result? | [Exact tests](exact_tests.csv) | [Optional SciPy cross-check](crosscheck.py) |
 | Can a predicted feature identify a different outcome? | [75 pairs of bounds](identification.csv) | [Partial identification](identification.py) |
 | Does exact length add information? | [Information measures](information.csv) · [125 scores](description.csv) | [Information and NML](information.py) |
+| How stable is the two-group summary? | [Worst-case losses](stress.csv) | [Grouping analysis](compression.py) |
 | How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
 
 These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
