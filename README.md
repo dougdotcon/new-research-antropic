@@ -1,5 +1,7 @@
 # Tamesis · Claude Conjectures 29
 
+**Atualização 0.2** · [Mapa das nove trajetórias e análise de seleção](TRAJETORIAS.md) · [60 cenários](robustez.csv). Para regenerar a análise adicional, execute `python3 robustez.py`.
+
 Auditoria estatística independente e exploratória da [Figura 3a da conjectura 29](https://conjectures.claude.com/genome-gazing/29) da Anthropic. Versão de 17 de dezembro de 2026.
 
 **Pergunta** — Nos casos selecionados pela fonte, a frequência de duas alças previstas difere entre os grupos de 8 e 5 nucleotídeos?
