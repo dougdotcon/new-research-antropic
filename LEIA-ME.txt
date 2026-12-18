@@ -1,0 +1,12 @@
+Tamesis | Claude Conjectures 29 | 17/12/2026
+Fonte https://conjectures.claude.com/genome-gazing/29 (Fig. 3a)
+Motor https://github.com/dougdotcon/tamesis-research-archive/tree/1ea3b377963e62648e7751f8bba76f1b3fd8cd9c/06_DISCOVERY_ENGINE/src/tamesis_discovery_engine
+
+Para repetir, crie ao lado de auditoria.py a pasta tamesis_discovery_engine e copie da versão acima somente claim.py, registry.py, runner.py e reproduction.py. Rode python3 auditoria.py com Python 3.12. A execução usa pastas temporárias separadas e imprime os resultados. O estado PRE_REGISTERED registra a ordem interna de execução após acesso à tabela publicada. Não houve pré-registro prospectivo.
+
+Desfecho = duas alças previstas. Entre os casos vinculados selecionados pela fonte, foram 4/4 para 8 nt e 0/15 para 5 nt. Fisher unilateral para enriquecimento, margens fixas, rótulos permutáveis. A enumeração verifica a aritmética sobre as mesmas contagens. O p nominal não corrige a seleção de candidatos. Esta comparação difere do subconjunto com primeira alça semelhante discutido pela fonte.
+
+Cenários hipotéticos em resultados.txt
+tres/dois/um_grupo reduzem os quatro positivos a 3, 2 ou 1 observações independentes, mantendo 15 controles independentes. Não são estimativas filogenéticas.
+uma/duas_reclassificacoes mudam respectivamente 1 ou 2 dos 4 positivos para negativos.
+A associação é sensível à ancestralidade comum. O mecanismo continua inconclusivo. Não foram reanalisados dados brutos nem realizadas experiências. A prioridade estatística é verificar quantos grupos independentes existem em ambos os lados e o efeito dos critérios de inclusão.

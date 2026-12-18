@@ -1,0 +1,1 @@
+EXACT_MATCH {'observado': 0.00025799793601651185, 'tres_grupos': 0.0012254901960784314, 'dois_grupos': 0.007352941176470588, 'um_grupo': 0.0625, 'uma_reclassificacao': 0.0041279669762641896, 'duas_reclassificacoes': 0.03508771929824561}
