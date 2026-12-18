@@ -1,0 +1,28 @@
+case,measure,value,source
+CC1,targets,822,Figure 1b
+CC1,primary_pct,75,Figure 1b
+CC1,primary_million,40,Methods joined sequences
+CC1,external_hits,302,Other centers
+CC1,external_min_million,13,Methods other centers
+CC1,external_max_million,16,Methods other centers
+CC1,epistylis_obs,5,Figure 3b
+CC1,epistylis_exp,111,Figure 3b rounded
+CC1,vorticella_obs,0,Figure 3b
+CC1,vorticella_exp,20,Figure 3b rounded
+CC1,campanella_obs,3,Figure 3b
+CC1,campanella_exp,68,Figure 3b rounded
+CC22,zebra_family,4080,Figure 3a TPM
+CC22,zebra_classical,141,Figure 3a TPM
+CC22,cat_family,2423,Figure 3a TPM
+CC22,cat_classical,101,Figure 3a TPM
+CC22,frilled_family,1110,Figure 3a TPM
+CC22,frilled_classical,91,Figure 3a TPM
+CC273,discovery,54,Co-loss among affected genera percent
+CC273,external_num,4,Outside-alignment affected lineages
+CC273,external_den,13,Outside-alignment affected lineages
+CC273,control_discovery,27,Optimized sets percent
+CC273,control_external,5,Optimized sets percent
+Euplotes,subclass_catalog,211,10.1038/srep21139 Results
+Euplotes,catalog,3700,10.1038/srep21139 Results
+Euplotes,subclass_detected,14,10.1038/srep33020 Results
+Euplotes,detected,226,10.1038/srep33020 Results
