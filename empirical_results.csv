@@ -1,0 +1,12 @@
+measure,value
+catalogue_share,0.11436342843013013
+detected_share,0.07952146375791697
+difference_pp,-3.4841964672213166
+expected_under_uniform_recovery,325.0208635984298
+observed_over_expected,0.6953399775567263
+lower_tail_under_uniform_recovery,1.045353942679818e-10
+spanning_share_of_classified,0.02654867256637168
+spanning_or_both_sides_share,0.38495575221238937
+one_side_only_share,0.6150442477876106
+spanning_share_of_detected,0.00211118930330753
+second_study_flagged_transcript_share,0.21784130113356334

@@ -1,0 +1,15 @@
+study,species,unit,measure,count,location
+10.1038/srep21139,E. octocarinatus,transcripts,catalog,32353,Results
+10.1038/srep21139,E. octocarinatus,candidates,predicted,3700,Results
+10.1038/srep33020,E. octocarinatus,protein entries,search_database,32353,Sequence Database Searching and Data Analysis
+10.1038/srep33020,E. octocarinatus,proteins,detected,2842,Results
+10.1038/srep33020,E. octocarinatus,proteins,classified,226,Results
+10.1038/srep33020,E. octocarinatus,proteins,spanning,6,Figure 1 and Results
+10.1038/srep33020,E. octocarinatus,proteins,both_sides,81,Figure 1 and Results
+10.1038/srep33020,E. octocarinatus,proteins,downstream_only,74,Figure 1 and Results
+10.1038/srep33020,E. octocarinatus,proteins,upstream_only,65,Figure 1 and Results
+10.1038/srep33020,E. octocarinatus,sites,covered_sites,7,Results
+10.1038/nsmb.3330,E. crassus,transcripts,screened,6087,Results
+10.1038/nsmb.3330,E. crassus,transcripts,flagged,1326,Results
+10.1038/nsmb.3330,E. crassus,sites,putative_sites,1765,Results
+10.1038/nsmb.3330,E. crassus,peptides,validated_peptides,13,Results
