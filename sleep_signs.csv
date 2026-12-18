@@ -1,0 +1,5 @@
+analysis,positive,people,one_sided_tail,one_fewer_positive_tail
+shape_report_epoch,6,10,0.376953125,0.623046875
+shape_report_runs,8,10,0.0546875,0.171875
+adjusted_epoch,7,10,0.171875,0.376953125
+adjusted_residual_runs_post_hoc,8,10,0.0546875,0.171875
