@@ -8,13 +8,17 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
 [![Test suite](https://img.shields.io/badge/Test_suite-161_checks-087b6c?style=flat-square)](audit.py)
-[![Version](https://img.shields.io/badge/Version-0.31-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Version](https://img.shields.io/badge/Version-0.32-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research update · v0.32
+
+We are consolidating the [CC29 working paper](MANUSCRIPT.md) and screening CC152 and CC25 for independent evidence. After three completed reviews without progress, we pause a line until relevant evidence appears. [Decisions for all 13 routes and reopening criteria](RESEARCH_ROUND_032.md) take precedence over earlier rankings.
 
 ## Research update · v0.31
 

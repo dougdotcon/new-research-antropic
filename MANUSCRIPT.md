@@ -2,7 +2,7 @@
 
 **Statistical resolution, robustness and limits of inference**
 
-Tamesis Research · Douvras Labs · 17 December 2026 · Working paper 0.14
+Tamesis Research · Douvras Labs · 18 December 2026 · Working paper 0.15
 
 ## Abstract
 
@@ -10,7 +10,7 @@ A public conjecture proposes that a predicted two-loop transfer RNA may recogniz
 
 We reconstructed the four counts in Figure 3a and evaluated all 800 possible count tables with the same denominators. We compared six pairs using conditional closed testing and assessed family error under 14 patterns of equal rates. Only two pairs could ever reach the 5% threshold. For the groups of four lineages each, even complete separation gives a minimum adjusted p-value of 2/35, or 0.05714. Across 2,909 conditional strata, the highest probability of rejecting at least one true equality was 2.109% under the assumed sampling model.
 
-The observed table distinguishes the control from two longer groups. The procedure has no ability to reject the other four equalities at 5%. These results explain why failure to detect differences among the longer groups provides no basis for claiming that they share a mechanism.
+Only the 5 versus 8 nt and 5 versus 9 nt contrasts pass the adjusted threshold. The procedure has no ability to reject the other four equalities at 5%. These results explain why failure to detect differences among the longer groups provides no basis for claiming that they share a mechanism.
 
 ## Data and scope
 
@@ -85,15 +85,19 @@ In the separate one-sided family, both 8 and 9 nt versus 5 nt yield a raw p-valu
 
 ### What the data can distinguish
 
-The predicted feature separates the 5 nt group from the other three on this table. Distinguishing the exact lengths within the longer groups adds zero empirical information about that feature. All nine predictions are positive. The four untestable comparisons reveal a second limitation. Even different observed outcomes could not make those four comparisons significant under this particular rule.
+All 15 predictions in the 5 nt group are negative. All nine predictions across the longer groups are positive. Despite that separation, the 5 versus 15 nt contrast cannot reach the adjusted threshold because the 15 nt group contains just one lineage. The same limit applies to all three comparisons within the longer groups. These are limits of this procedure with these denominators. They do not establish biological equivalence.
 
-An analysis of a different binary outcome gives a useful counterexample. Suppose that outcome agreed with 23 of the 24 structural predictions. If the sole disagreement occurred in the 8 nt group, its rate would be 25 percentage points below the remaining longer groups. If it occurred in the 9 nt group, the 8 nt rate would be 20 points higher. The agreement assumption is hypothetical. The source provides no such validation rate.
+An analysis of a different binary outcome gives a useful counterexample. Suppose that outcome agreed with 23 of the 24 structural predictions. Compare the 8 nt group with the pooled 9 and 15 nt groups. If the sole disagreement occurred in the 8 nt group, the contrast would be 3/4 − 5/5 = −25 percentage points. If it occurred in the 9 nt group, the contrast would be 4/4 − 4/5 = +20 percentage points. The agreement assumption is hypothetical. The source provides no such validation rate.
 
 ### Sources of uncertainty
 
 Shared ancestry can invalidate exchangeability. The source describes manual identification in eight of 47 assembled segments [1]. Segments and lineages are different units. No lineage error rate follows from that fraction. The catalog does not provide a complete search history for this analysis. Related work documents ribosomal bypassing in another setting [5]. It cannot establish what occurred here.
 
 The most useful independent review would check the intersection rule, the treatment of ties, and the 17,235 numerator. A separate sample would need documented inclusion criteria and a clear account of independence. Reanalysis of these counts alone cannot establish a genetic discovery.
+
+### What would change the interpretation?
+
+A verified change in lineage counts would require recalculating the attainable thresholds. A dependence structure supported by ancestry data would change the sampling model. Independent observations of decoding across the four groups would address the biological question directly. Additional tests on the same predictions cannot supply that evidence.
 
 ### Reproducibility and disclosures
 
