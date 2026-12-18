@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-53_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.13-3557bc?style=flat-square)](CRITIQUE.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-57_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.14-3557bc?style=flat-square)](MANUSCRIPT.md)
 
-[Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,12 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.14
+
+**Four of six comparisons can never reach 5% under our two-sided closure rule with these group sizes.** Even complete separation between the two groups of four yields an adjusted p-value of at least 2/35. The largest conditional family error across 14 patterns of true equalities was 2.109%, higher than the global-null maximum of 1.911%. These are model-based limits. They do not imply equivalence or validate the proposed mechanism.
+
+[Read the working paper](MANUSCRIPT.md) · [Attainable values](attainable.csv) · [Partial-null calibration](partial_nulls.csv) · [Comment on the analysis](https://github.com/dougdotcon/new-research-antropic/issues/1)
 
 ### What changed in v0.13
 

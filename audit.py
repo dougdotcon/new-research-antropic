@@ -50,7 +50,7 @@ def reproduce():
     baseline = run('auditoria.py', capture_output=True, text=True).stdout
     if baseline.strip() != (ROOT/'resultados.txt').read_text().strip():
         raise RuntimeError("Tamesis output differs from the archived baseline.")
-    for script in ('sensibilidade','robustez','bayes','multiplicidade','review_bounds','partitions','exact_tests','closure','identification','information','compression','weighting','intervals','calibration','figures'):
+    for script in ('sensibilidade','robustez','bayes','multiplicidade','review_bounds','partitions','exact_tests','closure','identification','information','compression','weighting','intervals','calibration','partial_nulls','figures'):
         run(script+'.py')
     (ROOT/'REPORT.md').write_text(report(*data[8],*data[5],tests=3),encoding='utf8')
     run('-m','unittest','discover','-v')
