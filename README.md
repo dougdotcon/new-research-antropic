@@ -7,14 +7,20 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-73_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.17-3557bc?style=flat-square)](EXTERNAL_OVERLAP.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-78_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.18-3557bc?style=flat-square)](TRANSFER.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Testing a fixed prediction in two more studies · v0.18
+
+The earlier advantage did not generalize. With the calibration held fixed, reversing one Arabidopsis pair changed the absolute error from **65 to 1,644 genes**. Across three comparisons of adjacent rice stages, a rule based on the smaller set had a mean absolute error of **621 genes**, compared with **2,489** for the original directional rule. The pairs share samples.
+
+[External transfer test](TRANSFER.md) · [Source counts](transfer_data.csv) · [Predictions](transfer_results.csv) · [Study errors](transfer_errors.csv)
 
 ## Testing recurrence against published measurements · v0.17
 

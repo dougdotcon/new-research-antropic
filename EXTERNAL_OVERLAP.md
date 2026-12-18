@@ -2,6 +2,8 @@
 
 **18 December 2026 · v0.17 · Retrospective external benchmark**
 
+[Follow-up in v0.18](TRANSFER.md) · The advantage did not carry over to the rice study.
+
 A stable recurrence rate predicted gene overlap reasonably well in an independent plant experiment. Its advantage over a simple alternative depended on the calibration sample. In *Epistylis*, two different models reproduce the same totals. The evidence leaves the biological explanation open.
 
 ## What evidence was available?
