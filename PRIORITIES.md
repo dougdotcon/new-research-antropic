@@ -55,6 +55,8 @@ The score is the weighted sum of the ratings divided by four. The [ratings](rout
 - [CC1](https://conjectures.claude.com/genome-gazing/1) reports an external library, but the paired overlap for the same target panel remains unavailable in the summaries reviewed. [Our earlier analysis](METHOD.md) shows why the margins cannot settle the competing models.
 - [CC29](https://conjectures.claude.com/genome-gazing/29) relies on multiple kinds of indirect evidence. [Our comparison](CONJECTURES.md) used a different biological process. It cannot validate the proposed decoding mechanism.
 
+[v0.23 follow-up](LINEAGE_SENSITIVITY.md) explores sensitivity to dependence in a hypothetical count model.
+
 ## Immediate audit · CC273
 
 The [source](https://conjectures.claude.com/genome-gazing/273) reports four of 13 affected lineages with at least three losses outside the original alignment. It reports a matched-null mean of 0.7 and P = 0.009. The mean alone gives only the bound P(X ≥ 4) ≤ 0.7/4 = 17.5% for a nonnegative count X. The lower bound is zero. Both endpoints are possible given that mean alone, using distributions on {0,1} and {0,4}, respectively. If 0.7 is rounded, the bound changes. The source's P value cannot be verified from the mean alone.

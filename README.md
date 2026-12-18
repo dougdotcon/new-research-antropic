@@ -7,14 +7,20 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-103_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.22-3557bc?style=flat-square)](PRIORITIES.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-109_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.23-3557bc?style=flat-square)](LINEAGE_SENSITIVITY.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## CC273 dependence sensitivity · v0.23
+
+An illustrative count model shows how the probability of four or more events can vary with assumptions about dependence. With 13 hypothetical exchangeable outcomes and mean 0.7, the sharp upper bound is 3.77% at zero pairwise correlation and 10.39% at correlation 0.10. These scenarios do not reproduce the original test.
+
+[Methods and independent literature](LINEAGE_SENSITIVITY.md) · [Scenario results](lineage_sensitivity.csv) · [Code](lineage_sensitivity.py)
 
 ## Research priorities · v0.22
 
