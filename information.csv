@@ -1,0 +1,9 @@
+metric,value
+length_entropy_bits,1.4764892117991655
+feature_entropy_bits,0.954434002924965
+length_given_feature_bits,0.5220552088742004
+length_accuracy,0.7916666666666666
+MI_four_groups_bits,0.954434002924965
+MI_two_groups_bits,0.954434002924965
+permutation_mean_four_bits,0.11504021300978617
+permutation_mean_two_bits,0.0326835243606407

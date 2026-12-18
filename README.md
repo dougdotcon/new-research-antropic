@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-32_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.8-3557bc?style=flat-square)](IDENTIFICATION.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-36_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.9-3557bc?style=flat-square)](INFORMATION.md)
 
-[Findings](#what-the-data-show) · [New analysis](IDENTIFICATION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [New analysis](INFORMATION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,12 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.9
+
+**Exact length adds zero bits about the predicted feature once the two groups are known.** Going in the other direction, the feature identifies the exact length in at most 19 of 24 cases on the published table. The shortest description separates 5 nt from the longer groups. Changing the lone 15 nt label would move that category to the control side. This sensitivity check gives no reason to presume an error.
+
+[Read the analysis](INFORMATION.md) · [Information measures](information.csv) · [Description lengths](description.csv)
 
 ### What changed in v0.8
 
@@ -84,7 +90,7 @@ The source describes a narrower comparison of three long-insert lineages with 15
 
 ## Reproduce the audit
 
-Use Python 3.12. The main workflow and chart generation run offline after cloning. The main workflow uses only the standard library. The optional numerical cross-check uses SciPy 1.17.0.
+Use Python 3.12. The main workflow and chart generation run offline after cloning. The main workflow uses only the standard library. Optional checks use SciPy 1.17.0. The information check also uses NumPy and scikit-learn 1.8.0.
 
 ```sh
 git clone https://github.com/dougdotcon/new-research-antropic.git
@@ -120,6 +126,7 @@ The table command prints a Markdown report with exact tests, a Bonferroni adjust
 | Which groups might share a rate? | [Model weights](partitions.csv) | [Partitions](partitions.py) |
 | Does the sampling model change the result? | [Exact tests](exact_tests.csv) | [Optional SciPy cross-check](crosscheck.py) |
 | Can a predicted feature identify a different outcome? | [75 pairs of bounds](identification.csv) | [Partial identification](identification.py) |
+| Does exact length add information? | [Information measures](information.csv) · [125 scores](description.csv) | [Information and NML](information.py) |
 | How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
 
 These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
