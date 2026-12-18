@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-28_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.7-3557bc?style=flat-square)](MODELS.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-32_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.8-3557bc?style=flat-square)](IDENTIFICATION.md)
 
-[Findings](#what-the-data-show) · [New analysis](MODELS.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [New analysis](IDENTIFICATION.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,14 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.8
+
+**One disagreement can reverse the comparison.** Suppose a separate binary outcome agreed with 23 of the 24 structural predictions. Depending on where the disagreement occurred, the 8 nt group could be 25 percentage points below or 20 points above the other longer groups. We do not know the actual agreement rate.
+
+We enumerated 800 possible count vectors and checked all 150 endpoints with a second method. The next useful evidence is a group-level breakdown of independently observed outcomes alongside the predictions.
+
+[Two counterexamples](IDENTIFICATION.md) · [Exact bounds](identification.csv) · [Optional HiGHS check](check_bounds.py)
 
 ### What changed in v0.7
 
@@ -111,6 +119,7 @@ The table command prints a Markdown report with exact tests, a Bonferroni adjust
 | Which pairs differ after closed testing? | [Six pairs](closure.csv) | [Closure](closure.py) |
 | Which groups might share a rate? | [Model weights](partitions.csv) | [Partitions](partitions.py) |
 | Does the sampling model change the result? | [Exact tests](exact_tests.csv) | [Optional SciPy cross-check](crosscheck.py) |
+| Can a predicted feature identify a different outcome? | [75 pairs of bounds](identification.csv) | [Partial identification](identification.py) |
 | How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
 
 These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
@@ -119,6 +128,7 @@ These files reuse the same published counts. Rows across files overlap. The orig
 
 | Priority | Question | Next decision |
 |---|---|---|
+| 0 · Establish the link | How closely do predictions track independent outcomes in each group? | Revisit the [bounds](IDENTIFICATION.md) only when the evidence supports a restriction. |
 | 1 · Resolve the counts | Which lineages relied on manual identification? | Compare the documented counts with the [exclusion bounds](REVIEW.md). Leave the branch unresolved if the breakdown is unavailable. |
 | 2 · Check independence | Do related lineages share a single origin for the feature? | Reassess the effective number of observations in both groups. |
 | 3 · Test generalization | Does the contrast recur in a separate sample? | Specify the two contrasts and inclusion rules before viewing new aggregate outcomes. |
