@@ -1,5 +1,7 @@
 # CC29 · Mapa de pesquisa e decisão
 
+**Revisão 0.4** · [Etapa 5](MULTIPLICIDADE.md). Ajustes locais concluídos. A correção global depende do histórico de busca. A etapa 7 exige dados independentes.
+
 **Revisão 0.3** · [Proveniência e análise bayesiana](PROVENIENCIA.md). A etapa 4 foi concluída até o limite da ficha pública e a etapa 6 foi executada condicionalmente. A tabela abaixo preserva as decisões da versão 0.2.
 
 O objetivo imediato é distinguir o que se mantém sob seleção e dependência do que exige evidência adicional. A unidade de análise é a contagem agregada da [Figura 3a](https://conjectures.claude.com/genome-gazing/29). A fonte descreve uma hipótese molecular mais ampla que a comparação de 8 e 5 nt aqui estudada.

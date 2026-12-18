@@ -1,5 +1,7 @@
 # Tamesis · Claude Conjectures 29
 
+**Atualização 0.4** · [Comparações múltiplas](MULTIPLICIDADE.md) · [Holm e Bonferroni](contrastes.csv) · [Sensibilidade](multiplicidade.csv). Execute `python3 multiplicidade.py` e `python3 -m unittest -v`.
+
 **Atualização 0.3** · [Auditoria da fonte e comparação bayesiana](PROVENIENCIA.md) · [Contagens](fonte.csv) · [Resultados](bayes.csv). Execute `python3 bayes.py` e `python3 -m unittest -v`.
 
 **Atualização 0.2** · [Mapa das nove trajetórias e análise de seleção](TRAJETORIAS.md) · [60 cenários](robustez.csv). Para regenerar a análise adicional, execute `python3 robustez.py`.
