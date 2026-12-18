@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="388" viewBox="0 0 1000 388">
+<title>CC29 sensitivity to grouping and prior choice</title>
+<rect width="1000" height="388" rx="16" fill="#f3f7fb"/>
+<path d="M500 30V358" stroke="#cedae6"/>
+<text x="30" y="44" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#087b6c">01   /   GROUPING</text>
+<text x="30" y="83" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#102740">How many tests fit?</text>
+<text x="30" y="113" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#46607a">Maximum family size at adjusted p ≤ 0.05</text>
+<text x="530" y="44" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#3557bc">02   /   PRIOR CHOICE</text>
+<text x="530" y="83" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#102740">How large is the gap?</text>
+<text x="530" y="113" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#46607a">Posterior mean difference in percentage points</text>
+<text x="30" y="155" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">4 units</text>
+<rect x="128" y="142" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="128" y="142" width="254.76" height="15" rx="4" fill="#087b6c"/>
+<text x="466" y="155" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#087b6c">193</text>
+<text x="530" y="155" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">r = 1</text>
+<rect x="608" y="142" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="608" y="142" width="204.47" height="15" rx="4" fill="#3557bc"/>
+<text x="968" y="155" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#3557bc">77.5 pp</text>
+<text x="30" y="200" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">3 units</text>
+<rect x="128" y="187" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="128" y="187" width="52.80" height="15" rx="4" fill="#087b6c"/>
+<text x="466" y="200" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#087b6c">40</text>
+<text x="530" y="200" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">r = 2</text>
+<rect x="608" y="187" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="608" y="187" width="170.21" height="15" rx="4" fill="#3557bc"/>
+<text x="968" y="200" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#3557bc">64.5 pp</text>
+<text x="30" y="245" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">2 units</text>
+<rect x="128" y="232" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="128" y="232" width="7.92" height="15" rx="4" fill="#087b6c"/>
+<text x="466" y="245" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#087b6c">6</text>
+<text x="530" y="245" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">r = 5</text>
+<rect x="608" y="232" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="608" y="232" width="116.91" height="15" rx="4" fill="#3557bc"/>
+<text x="968" y="245" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#3557bc">44.3 pp</text>
+<text x="30" y="290" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">1 unit</text>
+<rect x="128" y="277" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<text x="466" y="290" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#087b6c">0</text>
+<text x="530" y="290" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#102740">r = 10</text>
+<rect x="608" y="277" width="264.00" height="15" rx="4" fill="#dfe8f2"/>
+<rect x="608" y="277" width="78.57" height="15" rx="4" fill="#3557bc"/>
+<text x="968" y="290" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#3557bc">29.8 pp</text>
+<text x="30" y="344" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#46607a">8 nt group vs. 15 independent controls</text>
+<text x="30" y="367" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#46607a">Bonferroni adjustment · scale 0–200</text>
+<text x="530" y="344" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#46607a">Separate rates with Beta(r, r) priors</text>
+<text x="530" y="367" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#46607a">4/4 vs. 0/15 · scale 0–100 pp</text>
+</svg>

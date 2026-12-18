@@ -1,58 +1,104 @@
-# Tamesis · Claude Conjectures 29
+<div align="center">
 
-**Atualização 0.4** · [Comparações múltiplas](MULTIPLICIDADE.md) · [Holm e Bonferroni](contrastes.csv) · [Sensibilidade](multiplicidade.csv). Execute `python3 multiplicidade.py` e `python3 -m unittest -v`.
+# Tamesis · Statistical Audit
 
-**Atualização 0.3** · [Auditoria da fonte e comparação bayesiana](PROVENIENCIA.md) · [Contagens](fonte.csv) · [Resultados](bayes.csv). Execute `python3 bayes.py` e `python3 -m unittest -v`.
+**How much can four observations tell us?**
 
-**Atualização 0.2** · [Mapa das nove trajetórias e análise de seleção](TRAJETORIAS.md) · [60 cenários](robustez.csv). Para regenerar a análise adicional, execute `python3 robustez.py`.
+[![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
+[![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
+[![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
+[![Test suite](https://img.shields.io/badge/Test_suite-20_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.5-3557bc?style=flat-square)](REPORT.md)
 
-Auditoria estatística independente e exploratória da [Figura 3a da conjectura 29](https://conjectures.claude.com/genome-gazing/29) da Anthropic. Versão de 17 de dezembro de 2026.
+[Findings](#what-the-data-show) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
-**Pergunta** — Nos casos selecionados pela fonte, a frequência de duas alças previstas difere entre os grupos de 8 e 5 nucleotídeos?
+</div>
 
-| Grupo | Duas alças previstas | Uma alça prevista |
-|---|---:|---:|
-| 8 nt | 4 | 0 |
-| 5 nt | 0 | 15 |
+Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
 
-Sob permutabilidade das linhagens e margens fixas, apenas uma das 3.876 alocações possíveis reúne os quatro positivos no grupo de quatro. O teste exato de Fisher fornece **p = 1/3.876 ≈ 0,000258** tanto na cauda superior quanto na versão bilateral por ordenação de probabilidades.
+> **Bottom line**  
+> All four lineages in the 8-nucleotide group had a predicted two-loop tRNA structure, compared with none of the 15 controls. The association survives adjustment for three comparisons within the figure. If all four lineages represent a single independent observation, even the unadjusted result exceeds the 5% threshold.
 
-O resultado descreve uma associação entre previsões na amostra selecionada. As contagens não demonstram a tradução de oito nucleotídeos como um aminoácido. A análise é retrospectiva, sem correção pela busca de candidatos. O teste difere da comparação da fonte restrita a primeiras alças semelhantes.
+## What the data show
 
-## O que muda com as premissas
+The outcome is a **predicted structural feature**. The underlying biological question is whether a ribosome reads an extended stretch of RNA as one codon. These counts alone cannot answer that question.
 
-A [tabela completa](cenarios.csv) inclui a tabela publicada e 138 alternativas hipotéticas. São análises de sensibilidade sobre os mesmos dados. Nenhuma delas constitui uma amostra nova.
+| Insert length | Two predicted loops | One-sided Fisher p | Holm-adjusted p |
+|---|---:|---:|---:|
+| 5 nt · shared control | 0 of 15 | — | — |
+| **8 nt · primary comparison** | **4 of 4** | **0.000258** | **0.000774** |
+| 9 nt | 4 of 4 | 0.000258 | 0.000774 |
+| 15 nt | 1 of 1 | 0.062500 | 0.062500 |
 
-### Dependência entre linhagens
+The analysis covers 24 lineages across four groups. The primary comparison uses 19. We chose the comparison after reading the published results, so all findings are exploratory.
 
-Substituímos grupos hipotéticos de linhagens relacionadas por uma observação por grupo, mantendo a separação perfeita. A tabela mostra quantos controles independentes seriam necessários para p unilateral estritamente abaixo de 0,05.
+![Left chart shows the maximum family size falling from 193 to 40, 6 and 0 as independent units fall from four to one. Right chart shows the posterior mean gap falling from 77.5 to 29.8 percentage points as priors concentrate around one half.](sensitivity.svg)
 
-| Unidades independentes de 8 nt | Mínimo de unidades de 5 nt |
-|---:|---:|
-| 4 | 3 |
-| 3 | 4 |
-| 2 | 5 |
-| 1 | Nenhum número até 15 basta |
+**Left panel.** With 15 independent controls, reducing the 8 nt group from four independent units to two cuts the largest family size for which the 8 nt contrast passes a Bonferroni adjustment from 193 to six. These are hypothetical groupings. We do not estimate ancestry or the size of the original search.
 
-Com duas unidades de cada lado, p unilateral = 1/6. Com duas de 8 nt e 15 controles, p = 1/136. O arquivo não estima a genealogia real. Uma avaliação da independência exigiria informação sobre parentesco nos dois grupos.
+**Right panel.** The estimated gap between groups depends on how strongly the model favors rates near 50% before seeing the data. The observed gap is 100 percentage points. The chart shows posterior means under four different priors.
 
-### Incerteza de classificação
+## How we ran the audit
 
-Mantendo os tamanhos 4 e 15, examinamos todas as 80 combinações de contagens positivas, incluindo a original. Uma ou duas mudanças individuais ainda deixam p unilateral abaixo de 0,05. Três mudanças podem ultrapassar esse limiar. Por exemplo, 2/4 contra 1/15 produz p ≈ 0,097. A análise não atribui probabilidades aos erros.
+1. **Trace the counts.** We transcribed the [four rows](fonte.csv) from Figure 3a and checked them against the methods. The source describes manual identification in 8 of 47 assembled segments. Segments and lineages are different units, so that fraction cannot serve as a lineage error rate.
+2. **Check the arithmetic twice.** With fixed margins and exchangeable labels, only one of 3,876 allocations puts all four positive observations in the 8 nt group. The [Tamesis runner](auditoria.py) checks the formula against direct enumeration. Its internal registration step happened after we saw the data.
+3. **Change the assumptions.** We varied the number of independent observations, reclassified outcomes and added hypothetical missing cases. Adding two negatives to the 8 nt group and four positives to the controls yields 4/6 versus 4/19. The p-value rises to 0.0593 even though the observed gap remains 45.6 percentage points. We have no evidence that those cases were omitted.
+4. **Compare rate models.** We integrated binomial likelihoods under a shared rate and separate rates, using the same Beta(r, r) prior for each rate. The Bayes factor for separate rates ranges from 8.34 to 969 across the four priors. It measures relative support for the two rate models. Neither model tests a translation mechanism.
+5. **Account for multiple comparisons.** We compared each longer group with the same 5 nt control. Holm and Bonferroni both give 0.000774 for the 8 nt contrast. The public catalog does not identify every comparison considered during discovery, so we cannot estimate a search-wide adjustment.
 
-## Reprodução local
+<details>
+<summary><strong>Why does the source report p = 0.001?</strong></summary>
 
-Python 3.12, somente biblioteca padrão. Execute na raiz do projeto.
+The source describes a narrower comparison of three long-insert lineages with 15 controls that share a similar first loop. Using 3/3 versus 0/15 gives 1/816, or 0.001225, consistent with the reported rounding. The 8 nt comparison uses 4/4 versus 0/15. The two analyses share controls and cannot count as independent replications.
+
+</details>
+
+## Reproduce the audit
+
+Use Python 3.12. All calculations and chart generation run offline after cloning. No package installation, credentials or external services are required.
 
 ```sh
-python3 auditoria.py
-python3 sensibilidade.py
-python3 -m unittest -v
+git clone https://github.com/dougdotcon/new-research-antropic.git
+cd new-research-antropic
+python3 audit.py reproduce
+git diff --exit-code
 ```
 
-- [auditoria.py](auditoria.py) executa os seis cenários originais no Tamesis. Compare com [resultados.txt](resultados.txt). EXACT_MATCH indica concordância aritmética dos cálculos sobre as mesmas contagens.
-- [sensibilidade.py](sensibilidade.py) regenera o CSV. As colunas n8 e n5 contam unidades e positivos8 e positivos5 contam as previsões de duas alças. A fração exata corresponde ao teste unilateral.
-- [test_auditoria.py](test_auditoria.py) confere os dois testes por enumeração, valores de referência, cobertura e entrada inválida.
-- [LEIA-ME.txt](LEIA-ME.txt) preserva as notas da primeira execução. Os quatro módulos do [Tamesis Discovery Engine](https://github.com/dougdotcon/tamesis-research-archive/tree/1ea3b377963e62648e7751f8bba76f1b3fd8cd9c/06_DISCOVERY_ENGINE/src/tamesis_discovery_engine) já estão incluídos. O estado interno PRE_REGISTERED registra a sequência de execução após consulta às contagens.
+The command checks the archived Tamesis result, rebuilds the analysis tables, writes [REPORT.md](REPORT.md), redraws both charts and runs the test suite. On a clean checkout, the final command should show no changes. Run `python3 -m unittest discover -v` to test the checked-in files without rebuilding them.
 
-Esta auditoria usa apenas dados agregados publicados. Não houve análise de sequências brutas, validação experimental ou financiamento da Anthropic para esta execução.
+## Audit another table
+
+Supply event counts and totals in this order — **A events, A total, B events, B total**. Include the current comparison in the family size. Choose the direction and family before examining results whenever possible.
+
+```sh
+python3 audit.py table 4 4 0 15 --tests 3
+python3 audit.py table 7 20 3 18 --tests 2 > my-report.md
+```
+
+The table command prints a Markdown report with exact tests, a Bonferroni adjustment and prior sensitivity. Use it for small, independent groups with a binary outcome. Paired observations, repeated measurements and clustered samples require a different model. The full reproduction command is specific to CC29.
+
+## Explore the evidence
+
+| Question | Output | Implementation |
+|---|---|---|
+| Can we reproduce the original six calculations? | [Baseline](resultados.txt) | [Tamesis run](auditoria.py) |
+| How sensitive is the result to grouping and label changes? | [139 tables](cenarios.csv) | [Exact tests](sensibilidade.py) |
+| What would selective inclusion change? | [60 scenarios](robustez.csv) | [Selection model](robustez.py) |
+| How much do the priors matter? | [252 estimates](bayes.csv) | [Bayesian analysis](bayes.py) |
+| Which comparisons survive adjustment? | [Three contrasts](contrastes.csv) · [60 sensitivity checks](multiplicidade.csv) | [Multiplicity](multiplicidade.py) |
+| How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
+
+These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
+
+## What would change our conclusion?
+
+The most useful next evidence would be a breakdown of manual review and exclusions by group, a documented count of independent lineages and an independent aggregate table evaluated against a prespecified contrast. If you can point to a published source or spot a discrepancy, [open an issue](https://github.com/dougdotcon/new-research-antropic/issues) with the table, assumption and expected result.
+
+### Sources and scope
+
+- [Claude Conjectures, Genome Gazing 29](https://conjectures.claude.com/genome-gazing/29) — Figure 3a and accompanying methods.
+- [Anthropic’s program announcement](https://www.anthropic.com/conjectures) — discovery and selection context.
+- [Tamesis Discovery Engine](https://github.com/dougdotcon/tamesis-research-archive/tree/1ea3b377963e62648e7751f8bba76f1b3fd8cd9c/06_DISCOVERY_ENGINE/src/tamesis_discovery_engine) — source revision for the four bundled modules.
+- [R statistical documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/help/p.adjust.html) — adjustment methods and references.
+
+Independent computational reanalysis by **Tamesis Research · Douvras Labs**. We used published aggregate counts only. We did not analyze raw sequences or perform laboratory experiments. This project has no affiliation with or funding from Anthropic.
