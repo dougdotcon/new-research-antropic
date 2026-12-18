@@ -7,14 +7,18 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC152-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/152)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-157_checks-087b6c?style=flat-square)](audit.py)
-[![Version](https://img.shields.io/badge/Version-0.30-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-161_checks-087b6c?style=flat-square)](audit.py)
+[![Version](https://img.shields.io/badge/Version-0.31-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research update · v0.31
+
+CC152 asks two distinct questions. Korean data suggest that duplications cluster in the same regions seen in Iceland, but the Korean calls lack parental assignments. We reproduced the 35.1-fold enrichment from six hotspot and eight flanking sites and tested how sensitive it is to excluding hotspot calls. All six are medium-confidence calls. [Evidence and assumptions](RESEARCH_ROUND_031.md) · [Sensitivity table](korea_hotspots.csv)
 
 ## Research update · v0.30
 
