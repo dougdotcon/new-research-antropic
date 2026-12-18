@@ -4,6 +4,8 @@
 
 Four literature-based routes were assessed for the next round of Tamesis research. The percentages are priority scores out of 100. They express a judgment about the value of reviewing existing evidence. We have no calibrated probability of making a genetic discovery.
 
+[Expanded comparison in v0.24](PORTFOLIO.md) · The ranking below covers the original four routes.
+
 ## Decision
 
 | Rank | Route | Priority score | Weight sensitivity | Next question |

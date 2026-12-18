@@ -6,6 +6,8 @@
 
 The number of occupied clusters cannot distinguish three models when all three treat target labels as exchangeable relative to cluster membership. This remains true even with a complete cluster histogram. The paired intersection would be more informative. We still lack that measurement.
 
+[Current review practice](PORTFOLIO.md#standing-review-practice) applies these principles to catalog-wide triage.
+
 ## What we took from Gerard ’t Hooft
 
 His [study guide](https://webspace.science.uu.nl/~hooft101/theorist.html) covers theoretical physics. His [satirical companion](https://webspace.science.uu.nl/~hooft101/theoristbad.html) describes mistakes in research practice. The following genetics curriculum and decisions are our adaptation. They carry no endorsement from ’t Hooft.

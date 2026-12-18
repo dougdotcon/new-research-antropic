@@ -1,0 +1,15 @@
+measure,value
+inside_min,0.5256410256410257
+inside_max,0.9871794871794872
+outside_min,0.1445945945945946
+outside_max,0.6702702702702703
+min_gap,-0.14462924462924462
+max_gap,0.8425848925848926
+inside_traced_min,0.9111111111111111
+outside_traced,0.30484330484330485
+odds_ratio_min,23.373831775700936
+fisher_two_sided,2.042518031697329e-15
+outside_needed,282.0
+share_needed,0.7249357326478149
+inside_needed_to_guarantee,12.0
+reassignments_to_tie,2.0

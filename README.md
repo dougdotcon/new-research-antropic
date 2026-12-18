@@ -2,19 +2,34 @@
 
 # Tamesis · Statistical Audit
 
-**How much can four observations tell us?**
+**Which biological claims survive a change in assumptions?**
 
-[![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
+[![Case study](https://img.shields.io/badge/Case_study-CC152-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/152)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-109_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.23-3557bc?style=flat-square)](LINEAGE_SENSITIVITY.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-114_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.24-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Genome Gazing · v0.24
+
+We screened **270 titles**, retrieved **256 summaries** and scored **13 finalists** for an audit using published counts. CC152 leads under the current rubric. CC233 takes first place if we lower the evidence-quality rating for CC152 by one point.
+
+**CC152 finding.** The 41 maternal calls already exceed half of the 78 sites in the reported regions. The comparison with other regions depends on unassigned sites. [See the exact bounds](ORIGIN.md).
+
+| Audit | Priority | Main question |
+|---|---:|---|
+| CC152 | 83.75% | Does missing parental origin change the result? |
+| CC233 | 80.00% | Do controls isolate a direct neuronal signal? |
+| CC273 | 78.75% | How does shared ancestry affect inference? |
+| CC25 | 75.00% | Does conservation imply a functional peptide? |
+
+[Full ranking and scope](PORTFOLIO.md) · [Catalog coverage](catalog_screen.csv) · [Sensitivity results](origin_sensitivity.csv) · [Standing review practice](PORTFOLIO.md#standing-review-practice)
 
 ## CC273 dependence sensitivity · v0.23
 

@@ -1,0 +1,14 @@
+cc,topic,quality,discrimination,external,completeness,feasibility,limitation
+152,Parent of origin of short duplications,4,3,2,4,4,Replication lacks parental assignments
+233,EEG and MRI phase during sleep,3,4,2,3,4,Single scanner and residual motion confounding
+273,Inner-ear gene co-loss,3,3,3,3,4,Matched null distribution unavailable
+25,LINC03112 and peptide conservation,3,3,3,3,3,An overlapping reading frame complicates primate evidence
+290,MC38 sample provenance,3,3,2,3,3,Filtering and subline history could mimic distinct origins
+281,Sarcalumenin abundance,3,2,3,3,3,Linked variants confound attribution
+22,Shark olfactory receptor expression,3,2,2,3,4,Result depends on receptor definition
+1,Ciliate RNA recurrence,3,3,2,2,3,Paired target count unavailable
+161,X11 evolutionary placement,3,3,2,2,2,Competing tree placements and mixed samples
+229,Apparent BRCA1 loss in amphibians,3,2,2,2,3,Divergent copies could escape detection
+4,Possible additional amino acid in bacteria,3,2,2,2,2,Blind comparisons gave mixed results
+289,Apparent hormone loss in fish,2,2,2,2,3,Imperfect sensitivity for a related control
+29,Evidence for long coding units,2,2,1,2,3,Indirect evidence and shared controls
