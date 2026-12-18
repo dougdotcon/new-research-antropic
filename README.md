@@ -7,14 +7,31 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC152-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/152)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-114_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.24-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-131_checks-087b6c?style=flat-square)](audit.py)
+[![Version](https://img.shields.io/badge/Version-0.25-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Evidence review · v0.25
+
+Six reviewers covered the 13 shortlisted routes. This round used published aggregate counts and primary literature. It produced conditional statistical results and identified unresolved questions. No new biological mechanism has been confirmed.
+
+| Routes | Outcome | Review |
+|---|---|---|
+| CC152 | A reversal requires at least a 23.37-fold interaction in realized tracing ratios under the stated assumptions. External indel cohorts lack the matching regional contrast. | [Tracing](TRACING.md) · [External cohorts](ORIGIN_EXTERNAL.md) |
+| CC233 | The phase contrast survives a worst-case covariance check. The held-out frontal coefficient fell 79.2% with an alternative spatial model. | [Sleep signals](SLEEP_EXTERNAL.md) |
+| CC281, CC25 | The pooled CC281 difference has a lower bound of approximately 2.66 percentage points under explicit rounding and denominator assumptions. CC25 pooled footprints allow zero to 47 study-level wins. | [RNA and peptide evidence](PEPTIDE_EXTERNAL.md) |
+| CC273, CC22, CC229, CC289 | Comparative counts remain sensitive to taxonomic units, definitions and detection. | [Comparative review](LINEAGE_EXTERNAL.md) |
+| CC161, CC290 | Geographic co-occurrence and sample groupings leave source attribution unresolved. | [Provenance review](PROVENANCE_EXTERNAL.md) |
+| CC1, CC4, CC29 | External observations and precedents leave the proposed decoding mechanisms unconfirmed. | [Genetic information review](ALPHABET_EXTERNAL.md) |
+
+The leading near-term question is whether an independent cohort reports comparable CC152 regional counts and parental assignments. We also retained CC233 for independent scanner evidence and CC281 for donor-level summaries. [Portfolio and previous ranking](PORTFOLIO.md) · [Tracing scenarios](tracing.csv) · [Cross-route arithmetic tests](test_cross_route.py)
+
+Run `python3 audit.py reproduce` to regenerate the numerical outputs and execute the test suite. These checks verify arithmetic and implementation under stated assumptions. They do not validate the underlying biological measurements.
 
 ## Genome Gazing · v0.24
 

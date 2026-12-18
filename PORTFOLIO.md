@@ -1,5 +1,7 @@
 # Where the next review can change a conclusion
 
+The v0.25 review covered all 13 finalists. [Evidence and updated decisions](EVIDENCE_ROUND.md) record the results and the limits of each route. The scores below remain the original editorial priorities.
+
 **18 December 2026 · v0.24 · Retrospective screen**
 
 We recommend **[CC152](https://conjectures.claude.com/genome-gazing/152)** for an aggregate-data audit of parent-of-origin bias. We reproduced the reported comparison among traced sites. A separate missing-data analysis shows why a maternal majority within the reported regions and a higher maternal share than elsewhere require different evidence. [Read the calculations](ORIGIN.md).
