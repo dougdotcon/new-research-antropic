@@ -7,10 +7,10 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-24_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.6-3557bc?style=flat-square)](REVIEW.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-28_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.7-3557bc?style=flat-square)](MODELS.md)
 
-[Findings](#what-the-data-show) · [New analysis](REVIEW.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [New analysis](MODELS.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
@@ -25,6 +25,14 @@ Tamesis is a small Python toolkit for checking statistical claims based on two g
 | Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
 | New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
 | Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.7
+
+We tested all six pairs and all 15 ways the four groups might share event rates. **The 5 vs. 8 and 5 vs. 9 contrasts survive closed testing.** Whether the three longer groups should share one rate depends on the assumptions we make before seeing the data.
+
+The earlier one-unit result also depends on the test. With one positive observation and 15 negative controls, the one-sided p-value is 0.0625 under Fisher and 0.0237 under Barnard and Boschloo. After a three-test Bonferroni adjustment, both exceed 0.05.
+
+[Read the methods comparison](MODELS.md) · [Six pairs](closure.csv) · [Model weights](partitions.csv) · [Exact tests](exact_tests.csv)
 
 ### What changed in v0.6
 
@@ -68,7 +76,7 @@ The source describes a narrower comparison of three long-insert lineages with 15
 
 ## Reproduce the audit
 
-Use Python 3.12. All calculations and chart generation run offline after cloning. No package installation, credentials or external services are required.
+Use Python 3.12. The main workflow and chart generation run offline after cloning. The main workflow uses only the standard library. The optional numerical cross-check uses SciPy 1.17.0.
 
 ```sh
 git clone https://github.com/dougdotcon/new-research-antropic.git
@@ -100,6 +108,9 @@ The table command prints a Markdown report with exact tests, a Bonferroni adjust
 | How much do the priors matter? | [252 estimates](bayes.csv) | [Bayesian analysis](bayes.py) |
 | Which comparisons survive adjustment? | [Three contrasts](contrastes.csv) · [60 sensitivity checks](multiplicidade.csv) | [Multiplicity](multiplicidade.py) |
 | What changes if manually identified cases are excluded? | [63 scenarios](review_bounds.csv) | [Exclusion bounds](review_bounds.py) |
+| Which pairs differ after closed testing? | [Six pairs](closure.csv) | [Closure](closure.py) |
+| Which groups might share a rate? | [Model weights](partitions.csv) | [Partitions](partitions.py) |
+| Does the sampling model change the result? | [Exact tests](exact_tests.csv) | [Optional SciPy cross-check](crosscheck.py) |
 | How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
 
 These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
