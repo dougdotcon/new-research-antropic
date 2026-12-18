@@ -7,14 +7,22 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-67_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.16-3557bc?style=flat-square)](CONJECTURES.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-73_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.17-3557bc?style=flat-square)](EXTERNAL_OVERLAP.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Testing recurrence against published measurements · v0.17
+
+In a six-library *Arabidopsis* experiment, a stable recurrence rate predicted the number of shared genes with a mean absolute error of **412 genes**, compared with **499** for a simpler rule and **5,626** for uniform selection. The simpler rule won when we calibrated on the lowest-input library. These comparisons share one biological sample.
+
+For *Epistylis*, a continuous model fits the same published totals as our two-class model and predicts **259–278** shared targets at the two depth endpoints. The actual intersection remains unknown. The totals alone cannot establish a permanently undetectable class.
+
+[External benchmark and limitations](EXTERNAL_OVERLAP.md) · [Original counts](overlap_data.csv) · [Predictions](overlap_results.csv) · [Sensitivity analysis](anchor_results.csv) · [Code](overlap.py)
 
 ## Four conjectures · v0.16
 

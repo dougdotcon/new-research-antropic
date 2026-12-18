@@ -2,6 +2,8 @@
 
 **18 December 2026 · Exploratory analysis of published summaries**
 
+[Update in v0.17](EXTERNAL_OVERLAP.md) · A continuous model also fits both totals. The two-class predictions below are model-specific.
+
 The strongest next test concerns the number of RNA targets detected in both *Epistylis* libraries. We chose this comparison after reading the reported totals. All calculations below use [transcribed inputs](conjecture_data.csv). Run `python3 audit.py reproduce` to regenerate [the results](conjecture_results.csv) and run the tests. No raw reads were processed.
 
 ## CC1 · Do the same targets recur?
