@@ -7,17 +7,30 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-20_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.5-3557bc?style=flat-square)](REPORT.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-24_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.6-3557bc?style=flat-square)](REVIEW.md)
 
-[Findings](#what-the-data-show) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
+[Findings](#what-the-data-show) · [New analysis](REVIEW.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
 
-> **Bottom line**  
-> All four lineages in the 8-nucleotide group had a predicted two-loop tRNA structure, compared with none of the 15 controls. The association survives adjustment for three comparisons within the figure. If all four lineages represent a single independent observation, even the unadjusted result exceeds the 5% threshold.
+## Research brief
+
+**The predicted feature appears in every longer group.** All four 8 nt lineages have two predicted loops. So do all five lineages with 9 or 15 nt inserts. None of the 15 controls do. The table separates the longer groups from the 5 nt controls, but it cannot tell us what is unique to 8 nt.
+
+| Evidence | What we learned | What remains open |
+|---|---|---|
+| Published counts | We reproduced the arithmetic by two methods. | How many observations are independent? |
+| New exclusion analysis | With ten independent controls, retaining two independent 8 nt lineages gives an adjusted p of 0.0455. Retaining one gives 0.2727. | How many lineages in each group relied on manual identification? |
+| Biological interpretation | The data describe a predicted structure. | Whether a ribosome reads an extended sequence as one codon remains unresolved. |
+
+### What changed in v0.6
+
+We examined [42 conditional allocations and 21 additional stress tests](REVIEW.md). The source reports manual identification on eight assembled segments, including three longer-group lineages. We tested what happens if we exclude those three lineages. The broader comparison retains six positive observations regardless of which three we remove. The 8 nt result depends on **which group loses observations**. Manual identification is not evidence of a mistake.
+
+[Read the decision memo](REVIEW.md) · [Inspect exact fractions](review_bounds.csv) · [Review the tests](test_review_bounds.py)
 
 ## What the data show
 
@@ -86,11 +99,21 @@ The table command prints a Markdown report with exact tests, a Bonferroni adjust
 | What would selective inclusion change? | [60 scenarios](robustez.csv) | [Selection model](robustez.py) |
 | How much do the priors matter? | [252 estimates](bayes.csv) | [Bayesian analysis](bayes.py) |
 | Which comparisons survive adjustment? | [Three contrasts](contrastes.csv) · [60 sensitivity checks](multiplicidade.csv) | [Multiplicity](multiplicidade.py) |
+| What changes if manually identified cases are excluded? | [63 scenarios](review_bounds.csv) | [Exclusion bounds](review_bounds.py) |
 | How were the charts made? | [SVG](sensitivity.svg) | [Renderer](figures.py) |
 
 These files reuse the same published counts. Rows across files overlap. The original scripts and CSV headers retain Portuguese names for compatibility. In the input, `linhagens` means lineages and `duas_alcas` counts predicted two-loop structures.
 
-## What would change our conclusion?
+## Where the research goes next
+
+| Priority | Question | Next decision |
+|---|---|---|
+| 1 · Resolve the counts | Which lineages relied on manual identification? | Compare the documented counts with the [exclusion bounds](REVIEW.md). Leave the branch unresolved if the breakdown is unavailable. |
+| 2 · Check independence | Do related lineages share a single origin for the feature? | Reassess the effective number of observations in both groups. |
+| 3 · Test generalization | Does the contrast recur in a separate sample? | Specify the two contrasts and inclusion rules before viewing new aggregate outcomes. |
+| 4 · Assess mechanism | Is there independent evidence of translation? | Evaluate that evidence separately. Additional tests of the same table cannot settle the mechanism. |
+
+### What would change our conclusion?
 
 The most useful next evidence would be a breakdown of manual review and exclusions by group, a documented count of independent lineages and an independent aggregate table evaluated against a prespecified contrast. If you can point to a published source or spot a discrepancy, [open an issue](https://github.com/dougdotcon/new-research-antropic/issues) with the table, assumption and expected result.
 
