@@ -1,0 +1,6 @@
+cc233_group,roster,cc233_n,report_n,shared_min,shared_max,report_only_min,report_only_max
+expanded,16,15,12,11,12,0,1
+original,16,10,12,6,10,2,6
+development,16,7,12,3,7,5,9
+held_out,16,3,12,0,3,9,12
+additional,16,5,12,1,5,7,11

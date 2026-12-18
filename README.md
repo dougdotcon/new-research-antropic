@@ -7,14 +7,18 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC152-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/152)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-144_checks-087b6c?style=flat-square)](audit.py)
-[![Version](https://img.shields.io/badge/Version-0.27-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-148_checks-087b6c?style=flat-square)](audit.py)
+[![Version](https://img.shields.io/badge/Version-0.28-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research update · v0.28
+
+The public sleep dataset lists 16 participants. At least 11 of the 12 sleepers in the two-night report must overlap with the 15-person CC233 analysis. Overlap with the three-person group behind the 0.48 estimate could range from zero to three. [Evidence and assumptions](RESEARCH_ROUND_028.md) · [Overlap bounds](sleep_overlap.csv)
 
 ## Research update · v0.27
 
