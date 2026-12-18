@@ -7,14 +7,20 @@
 [![Case study](https://img.shields.io/badge/Case_study-CC29-087b6c?style=flat-square)](https://conjectures.claude.com/genome-gazing/29)
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
-[![Test suite](https://img.shields.io/badge/Test_suite-84_checks-087b6c?style=flat-square)](test_cli.py)
-[![Version](https://img.shields.io/badge/Version-0.19-3557bc?style=flat-square)](CLUSTERS.md)
+[![Test suite](https://img.shields.io/badge/Test_suite-91_checks-087b6c?style=flat-square)](test_cli.py)
+[![Version](https://img.shields.io/badge/Version-0.20-3557bc?style=flat-square)](METHOD.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Which CC1 measurement matters? · v0.20
+
+Once we fix 302 detections, all three models give the same distribution for cluster coverage if target labels are exchangeable relative to the clusters. **The missing measurement is the number of targets detected in both libraries.** We derived its conditional distribution under each model and reviewed the separate 32-library comparison.
+
+[Research method and proof](METHOD.md) · [Paired predictions](paired_predictions.csv) · [Wider comparison](wider_results.csv) · [Tests](test_discrimination.py)
 
 ## Returning to Epistylis · v0.19
 

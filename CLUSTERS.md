@@ -2,6 +2,8 @@
 
 **18 December 2026 · v0.19 · Exploratory sensitivity analysis of CC1**
 
+[v0.20 review](METHOD.md) · Cluster occupancy tests a shared assumption. It cannot distinguish our three exchangeable models at fixed hit count.
+
 The [Wuhan comparison in Claude Conjecture 1](https://conjectures.claude.com/genome-gazing/1) reports 302 detections among 822 *Epistylis* targets. They represent 117 of 283 similarity clusters. We asked whether unequal cluster sizes alone could make such concentrated coverage common under a uniform draw.
 
 **The four counts do not resolve the question.** Two additional summary statistics could rule out large lower-tail probabilities under this reference model. Either one would suffice if it met the corresponding bound.
