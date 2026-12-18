@@ -2,6 +2,8 @@
 
 **18 December 2026 · v0.20 · CC1 adversarial review**
 
+[v0.21 evidence review](EVIDENCE_LIMITS.md) adds independent studies of coverage and tool disagreement.
+
 The number of occupied clusters cannot distinguish three models when all three treat target labels as exchangeable relative to cluster membership. This remains true even with a complete cluster histogram. The paired intersection would be more informative. We still lack that measurement.
 
 ## What we took from Gerard ’t Hooft

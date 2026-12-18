@@ -1,0 +1,12 @@
+measure,value
+eligible_fraction,0.6577615510512401
+ineligible_count,13592.0
+minimum_eligible_low_count,22728.0
+all_low_fraction_lower_bound,0.5722774770237945
+all_low_fraction_upper_if_eligible_at_minimum,0.9145159259725545
+missing_low_count_for_90pct_if_eligible_at_minimum,13016.0
+missing_low_fraction_for_90pct_if_eligible_at_minimum,0.9576221306650972
+non_triplet_fraction_of_significant_alternative_sites,0.935546875
+triplet_distance_events,33.0
+differential_retention_events_per_gene,1.1234428086070216
+multiple_tool_fraction_of_called_union,0.523

@@ -1,0 +1,11 @@
+measure,value,unit,source
+all_introns,39715,introns,https://doi.org/10.1093/nar/gkag063
+eligible_introns,26123,introns,https://doi.org/10.1093/nar/gkag063
+low_retention_reported_gt,87,percent,https://doi.org/10.1093/nar/gkag063
+alternative_site_events,512,events,https://doi.org/10.1093/nar/gkag063
+non_triplet_distances,479,events,https://doi.org/10.1093/nar/gkag063
+differential_retention_events,992,events,https://doi.org/10.1093/nar/gkag063
+genes_with_differential_retention,883,genes,https://doi.org/10.1093/nar/gkag063
+short_read_tools,8,tools,https://doi.org/10.1186/s13059-022-02789-6
+single_tool_calls_pct,47.7,percent,https://doi.org/10.1186/s13059-022-02789-6
+maximum_reported_f1,0.26,score,https://doi.org/10.1186/s13059-022-02789-6
