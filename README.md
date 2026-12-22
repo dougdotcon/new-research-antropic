@@ -8,13 +8,17 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
 [![Test suite](https://img.shields.io/badge/Test_suite-161_checks-087b6c?style=flat-square)](audit.py)
-[![Version](https://img.shields.io/badge/Version-0.34-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Version](https://img.shields.io/badge/Version-0.35-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research update · v0.35
+
+The 13 entries without coordinates in the frontal cortex atlas encode products of 60–136 amino acids. None fits the proposed 42-codon product as a standalone entry. Their locations remain unknown. [Interpretation and limits](RESEARCH_ROUND_035.md) · [Results](atlas_lengths.json)
 
 ## Research update · v0.34
 
