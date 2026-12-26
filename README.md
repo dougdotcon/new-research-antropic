@@ -8,13 +8,17 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3557bc?style=flat-square&logo=python&logoColor=white)](#reproduce-the-audit)
 [![Dependencies](https://img.shields.io/badge/Dependencies-standard_library-102740?style=flat-square)](audit.py)
 [![Test suite](https://img.shields.io/badge/Test_suite-161_checks-087b6c?style=flat-square)](audit.py)
-[![Version](https://img.shields.io/badge/Version-0.36-3557bc?style=flat-square)](PORTFOLIO.md)
+[![Version](https://img.shields.io/badge/Version-0.37-3557bc?style=flat-square)](PORTFOLIO.md)
 
 [Empirical evidence](EMPIRICAL.md) · [Working paper](MANUSCRIPT.md) · [Findings](#what-the-data-show) · [Request for criticism](CRITIQUE.md) · [Roadmap](#where-the-research-goes-next) · [Methods](#how-we-ran-the-audit) · [Quick start](#reproduce-the-audit) · [Use your own counts](#audit-another-table) · [Results](REPORT.md)
 
 </div>
 
 Tamesis is a small Python toolkit for checking statistical claims based on two groups. Our first case study revisits [Figure 3a of Claude Conjecture 29](https://conjectures.claude.com/genome-gazing/29). We ask how strongly the published counts support an association and which assumptions drive that result.
+
+## Research update · v0.37
+
+**CC25 and CC152 are both paused.** We found no independent human evidence distinguishing the proposed LINC03112 peptide from the overlapping product. CC25 reached the three-review stopping threshold. We will screen for new evidence while consolidating the CC29 paper. [Review and reopening criteria](RESEARCH_ROUND_037.md)
 
 ## Research update · v0.36
 
@@ -26,7 +30,7 @@ The 13 entries without coordinates in the frontal cortex atlas encode products o
 
 ## Research update · v0.34
 
-**CC152 is paused** after three reviews without a comparable parental-origin table. **CC25 remains active** after a new check of the frontal cortex atlas. None of the 4,801 mapped candidate rows overlapped LINC03112. Thirteen rows lacked coordinates. This limits what the atlas can tell us about the peptide. [Current decisions and sources](RESEARCH_ROUND_034.md) · [Aggregate results](atlas_coverage.json)
+**CC152 is paused** after three reviews without a comparable parental-origin table. **CC25 remained active at this stage** after a new check of the frontal cortex atlas. None of the 4,801 mapped candidate rows overlapped LINC03112. Thirteen rows lacked coordinates. This limits what the atlas can tell us about the peptide. [Current decisions and sources](RESEARCH_ROUND_034.md) · [Aggregate results](atlas_coverage.json)
 
 ## Research update · v0.32
 
